@@ -1455,7 +1455,9 @@ session.sid_bits_per_character = 5
 ; Development Value: On
 ; Production Value: On
 ; http://php.net/session.upload-progress.enabled
-;session.upload_progress.enabled = On
+; (SG) Upload progress tends to be full of security issues and is rarely used.
+; We recommend turning it off unless you know you need it on.
+session.upload_progress.enabled = Off
 
 ; Cleanup the progress information as soon as all POST data has been read
 ; (i.e. upload completed).
