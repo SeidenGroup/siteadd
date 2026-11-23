@@ -137,6 +137,9 @@ while getopts ":p:n:T:C:c:YNfIiP:A:" o; do
 			8.5)
 				FORCE_PHP_VERSION=8.5
 				;;
+			8.6)
+				FORCE_PHP_VERSION=8.6
+				;;
 			*)
 				error_msg "The PHP version is invalid."
 				exit 14
