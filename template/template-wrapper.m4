@@ -1,11 +1,6 @@
 #!/QOpenSys/usr/bin/sh
 # This script runs PHP with the INI for the site, and sets any additional variables.
 
-# Set for the sake of the CLI as curl needs it when invoked in ILE contexts,
-# should be benign for CGI
-QIBM_MULTI_THREADED=Y
-export QIBM_MULTI_THREADED
-
 # Set INI location
 PHPRC=xPHPDIR
 PHP_INI_SCAN_DIR=xPHPDIR/conf.d
