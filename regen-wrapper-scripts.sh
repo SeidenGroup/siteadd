@@ -51,6 +51,7 @@ ETCPHPDIR="/QOpenSys/etc/php"
 LOGDIR=/QOpenSys/var/log
 CHROOT_PREFIX=""
 FORCE_PHP_VERSION=""
+BIND_ADDRESS="*"
 
 while getopts "n:T:P:d:c:" o; do
 	case "${o}" in
@@ -165,11 +166,13 @@ fi
 # may exist alredy
 mkdir -p "$APACHEDIR/bin" || true
 
+EXECUTABLE=
 EXECUTABLE="bin/php" m4_wrap "$TMPL_BIN" "$APACHEDIR/bin/php"
 EXECUTABLE="bin/php-cgi" m4_wrap "$TMPL_BIN" "$APACHEDIR/bin/php-cgi"
 # XXX: Provide example FPM configs for this
 EXECUTABLE="sbin/php-fpm" m4_wrap "$TMPL_BIN" "$APACHEDIR/bin/php-fpm"
 # This script is only useful for chrooted sites.
+TMPL_YUM="$TMPL_DIR/template-yum-wrapper.m4"
 if [ -n "$CHROOT_PREFIX" ]; then
 	m4_wrap "$TMPL_YUM" "$APACHEDIR/bin/yum"
 fi

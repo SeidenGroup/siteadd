@@ -51,6 +51,7 @@ ETCPHPDIR="/QOpenSys/etc/php"
 LOGDIR=/QOpenSys/var/log
 CHROOT_PREFIX=""
 FORCE_PHP_VERSION=""
+BIND_ADDRESS="*"
 
 while getopts "T:P:d:c:" o; do
 	case "${o}" in
@@ -125,6 +126,7 @@ fi
 export APACHEDIR=/www/BOGUS
 export SITE_NAME=BOGUS
 export SITE_PORT=0
+export EXECUTABLE=
 
 shift $((OPTIND-1))
 
