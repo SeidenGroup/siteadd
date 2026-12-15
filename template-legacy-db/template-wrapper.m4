@@ -15,4 +15,9 @@ export PHPRC PHP_INI_SCAN_DIR
 m4_ifelse(xCHROOTPREFIX, `', `', `LIBPATH=xCHROOTPREFIX/QOpenSys/pkgs/lib:/QOpenSys/pkgs/lib:/QOpenSys/usr/lib')
 m4_ifelse(xCHROOTPREFIX, `', `', `export LIBPATH')
 
-exec xCHROOTPREFIX/QOpenSys/pkgs/xEXECUTABLE "$@"
+# For CLI contexts we can't exec due to QIBM_MULTI_THREADED only applying on
+# creation of new jobs. For CGI, at least, it starts in a threadsafe world, so
+# we can take that optimization there.
+# We should check if the job is multithreaded already, but checking for that
+# seems expensive.
+m4_ifelse(xEXECUTABLE, `php-cgi', `exec') xCHROOTPREFIX/QOpenSys/pkgs/xEXECUTABLE "$@"
