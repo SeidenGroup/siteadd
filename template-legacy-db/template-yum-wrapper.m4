@@ -1,6 +1,9 @@
 #!/QOpenSys/pkgs/bin/bash
 # This script wraps yum with the right settings for your chroot and PHP version.
 
+# yum needs it for curl, in case someone uses QSH instead of ssh/QP2TERM...
+export QIBM_MULTI_THREADED=Y
+
 PHPVER="xPHPVER"
 CHROOTPREFIX="xCHROOTPREFIX"
 
@@ -25,7 +28,8 @@ for repo in $(yum repolist all | col | cut -f 1); do
 	fi
 done
 
-exec yum \
+# don't exec because of that MT variable
+yum \
 	--installroot="$CHROOTPREFIX" \
 	$REPOARGS \ 
 	$*
