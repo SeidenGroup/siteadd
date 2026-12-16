@@ -20,4 +20,4 @@ m4_ifelse(xCHROOTPREFIX, `', `', `export LIBPATH')
 # we can take that optimization there.
 # We should check if the job is multithreaded already, but checking for that
 # seems expensive.
-m4_ifelse(xEXECUTABLE, `php-cgi', `exec') xCHROOTPREFIX/QOpenSys/pkgs/xEXECUTABLE "$@"
+m4_ifelse(xEXECUTABLE, `bin/php-cgi', `exec') xCHROOTPREFIX/QOpenSys/pkgs/xEXECUTABLE "$@"
